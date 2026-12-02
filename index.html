@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>SMM-бриф Instagram</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Unbounded:wght@500;700&display=swap&subset=cyrillic" rel="stylesheet">
+<style>
+/* VOICE: спокойный премиальный сервис, без шума
+   IDEA: бриф как лента карточек — нажал, выбрал, дальше
+   PICTURE: сама анкета; на обложке — сетка профиля 3×3
+   COLOUR and TYPE: белый/графит + малиновый акцент; Unbounded + Manrope
+   LAYOUT: одна колонка до 720px, липкий прогресс сверху и кнопки снизу */
+:root{--bg:#f7f5f3;--card:#fff;--ink:#17151a;--mut:#67616c;--line:#e3ded9;--acc:#c8215a;--acc-ink:#fff;--soft:#fbe6ee;--err:#b3261e;--ok:#1d7a52}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#121014;--card:#1c191f;--ink:#f3eff4;--mut:#a59fab;--line:#332e37;--acc:#ff5c93;--acc-ink:#1a0a10;--soft:#3a1828;--err:#ff8a80;--ok:#6fd3a5}}
+:root[data-theme=dark]{--bg:#121014;--card:#1c191f;--ink:#f3eff4;--mut:#a59fab;--line:#332e37;--acc:#ff5c93;--acc-ink:#1a0a10;--soft:#3a1828;--err:#ff8a80;--ok:#6fd3a5}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Manrope,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip}
+h1,h2{font-family:Unbounded,Manrope,system-ui,sans-serif;font-weight:700;line-height:1.08;text-wrap:balance;margin:0}
+h1{font-size:clamp(28px,5vw,38px)}h2{font-size:clamp(26px,5vw,34px)}
+.top{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--line);padding:calc(10px + env(safe-area-inset-top)) max(4vw,16px) 10px}
+.top .row{max-width:720px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:14px}
+.brand{font-weight:700}.saved{color:var(--mut);font-size:13px;transition:opacity .3s}
+.bar{max-width:720px;margin:8px auto 0;height:6px;border-radius:6px;background:var(--line);overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--acc);border-radius:6px;transition:width .35s ease}
+main{max-width:720px;margin:0 auto;padding:28px max(4vw,16px) 140px}
+.lead{color:var(--mut);font-size:17px;margin:12px 0 0;max-width:60ch}
+.kicker{color:var(--acc);font-weight:700;font-size:14px;margin:0 0 10px}
+.q{border:0;margin:0;padding:26px 0;border-bottom:1px solid var(--line)}
+.q:last-of-type{border-bottom:0}
+.q legend{float:left;width:100%;padding:0;font-weight:700;font-size:18px;line-height:1.35;display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+.q legend .n{flex:none;display:inline-grid;place-items:center;min-width:28px;height:28px;padding:0 6px;border-radius:8px;background:var(--soft);color:var(--acc);font-size:14px}
+.q legend+*{clear:both}.q>.hint{padding-top:6px;margin:0}.q legend em{font-style:normal;font-weight:500;color:var(--mut);font-size:14px}
+.hint{color:var(--mut);font-size:14px;margin:6px 0 0}
+.opts{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,190px),1fr));gap:10px;margin-top:14px}
+.opt{position:relative;display:flex;align-items:center;gap:12px;min-height:58px;padding:14px 16px;border:1.5px solid var(--line);border-radius:14px;background:var(--card);cursor:pointer;font-weight:600;line-height:1.3;transition:border-color .15s,background .15s,transform .08s;-webkit-tap-highlight-color:transparent;user-select:none}
+.opt:hover{border-color:var(--mut)}
+.opt:active{transform:scale(.985)}
+.opt input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.box{flex:none;width:22px;height:22px;border:2px solid var(--line);border-radius:7px;display:grid;place-items:center;background:var(--card);transition:all .15s}
+.opt input[type=radio]~.box{border-radius:50%}
+.opt.on{border-color:var(--acc);background:var(--soft)}
+.opt.on .box{border-color:var(--acc);background:var(--acc)}
+.opt.on .box::after{content:"";width:6px;height:11px;border:solid var(--acc-ink);border-width:0 2.5px 2.5px 0;transform:translateY(-1px) rotate(45deg)}
+.opt.on input[type=radio]~.box::after{width:8px;height:8px;border:0;border-radius:50%;background:var(--acc-ink);transform:none}
+.opt input:focus-visible~.box{outline:3px solid var(--acc);outline-offset:3px}
+.opt.trust .tx{font-weight:600;color:var(--mut)}.opt.trust.on .tx{color:var(--ink)}
+.in{display:block;width:100%;margin-top:14px;padding:14px 16px;font:inherit;font-size:16px;color:var(--ink);background:var(--card);border:1.5px solid var(--line);border-radius:14px;outline:0;transition:border-color .15s}
+.in:focus{border-color:var(--acc);box-shadow:0 0 0 3px var(--soft)}
+.in:disabled{opacity:.45}
+textarea.in{min-height:96px;resize:vertical}
+.in.sub{margin-top:10px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.chip,.tog{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:8px 14px;border:1.5px solid var(--line);border-radius:999px;background:var(--card);color:var(--ink);font:inherit;font-size:14px;font-weight:600;cursor:pointer}
+.chip:hover,.tog:hover{border-color:var(--mut)}
+.tog{position:relative;margin-top:10px}.tog input{position:absolute;opacity:0}
+.tog.on{border-color:var(--acc);background:var(--soft)}
+.tog:focus-within{outline:3px solid var(--acc);outline-offset:2px}
+.err{color:var(--err);font-size:14px;font-weight:600;margin:8px 0 0;min-height:0}
+.err:empty{display:none}
+.q.bad .opts .opt,.q.bad .in:not(.sub){border-color:var(--err)}
+.nav{position:fixed;left:0;right:0;bottom:0;z-index:10;background:var(--bg);border-top:1px solid var(--line);padding:12px max(4vw,16px) calc(12px + env(safe-area-inset-bottom))}
+.nav .row{max-width:720px;margin:0 auto;display:flex;gap:10px}
+.btn{min-height:54px;padding:0 22px;border-radius:14px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-weight:700;font-size:16px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.btn:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.btn.pri{flex:1;background:var(--acc);border-color:var(--acc);color:var(--acc-ink)}
+.btn.pri:disabled{opacity:.6;cursor:wait}
+.btn[hidden]{display:none}
+.cover{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:28px;align-items:center}
+.cover svg{width:100%;height:auto;max-width:300px;justify-self:center}
+.facts{list-style:none;padding:0;margin:26px 0 0;display:grid;gap:12px}
+.facts li{display:flex;gap:12px;align-items:flex-start;padding:14px 16px;background:var(--card);border:1px solid var(--line);border-radius:14px}
+.facts b{flex:none;font-family:Unbounded,sans-serif;color:var(--acc);font-size:18px;min-width:44px}
+.note{margin-top:16px;padding:14px 16px;border-radius:14px;background:var(--soft);font-size:15px;display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.link{background:none;border:0;padding:6px 0;color:var(--acc);font:inherit;font-weight:700;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.sum{margin-top:22px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:6px 18px 12px}
+.sum h3{font-size:16px;margin:14px 0 6px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.sum dl{margin:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:6px 14px;font-size:14px}
+.sum dt{color:var(--mut)}.sum dd{margin:0;font-weight:600;overflow-wrap:anywhere}
+.consent{display:flex;gap:12px;align-items:flex-start;margin-top:22px;padding:16px;border:1.5px solid var(--line);border-radius:14px;background:var(--card);cursor:pointer;font-size:15px}
+.consent input{width:22px;height:22px;margin:1px 0 0;flex:none;accent-color:var(--acc)}
+.consent.bad{border-color:var(--err)}
+details.pp{margin-top:10px;font-size:14px;color:var(--mut)}
+details.pp summary{cursor:pointer;font-weight:600;color:var(--ink);padding:6px 0}
+.hp{position:absolute!important;left:-9999px!important;width:1px;height:1px;overflow:hidden}
+.done{text-align:center;padding-top:30px}
+.done .mark{width:88px;height:88px;margin:0 auto 22px;border-radius:50%;background:var(--soft);display:grid;place-items:center}
+.senderr{margin-top:16px;padding:14px 16px;border-radius:14px;border:1.5px solid var(--err);font-size:15px}
+.senderr:empty{display:none}
+.fade{animation:in .3s ease both}
+@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.fade{animation:none}.bar i,.opt{transition:none}}
+@media (max-width:600px){.cover{grid-template-columns:1fr}.cover svg{max-width:220px;order:-1}.sum dl{grid-template-columns:1fr;gap:0}.sum dd{margin-bottom:8px}.btn{padding:0 16px}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="row"><span class="brand">SMM-бриф · Instagram</span><span class="saved" id="saved" aria-live="polite"></span></div>
+  <div class="bar" aria-hidden="true"><i id="bar"></i></div>
+</header>
+
+<main id="app" aria-live="polite">
+  <noscript><p>Для заполнения анкеты включите JavaScript в браузере.</p></noscript>
+</main>
+
+<nav class="nav" aria-label="Навигация по анкете">
+  <div class="row">
+    <button class="btn" id="back" type="button" hidden>Назад</button>
+    <button class="btn pri" id="next" type="button">Начать</button>
+  </div>
+</nav>
+
+<script>
+{
+/* ========= НАСТРОЙКИ ========= */
+const CFG = {
+  // ID формы Formspree: из адреса https://formspree.io/f/XXXXXXXX возьмите XXXXXXXX.
+  // Пусто → отправка через FormSubmit на FALLBACK_EMAIL (нужна разовая активация, см. README).
+  FORMSPREE_ID: '',
+  FALLBACK_EMAIL: 'mobilmaga@gmail.com',
+  CONTACT_EMAIL: 'mobilmaga@gmail.com', // показывается в политике и при ошибке
+  OWNER: 'SMM-специалист',             // кто обрабатывает данные (впишите имя/компанию)
+  MIN_SECONDS: 20,                      // антиспам: быстрее этого анкету не отправить
+  COOLDOWN_SECONDS: 120                 // антиспам: пауза между повторными отправками
+};
+const KEY = 'smm-brief-draft-v1', SENT = 'smm-brief-sent-v1';
+const TRUST = 'Доверяю специалисту', OTHER = 'Другое';
+
+/* ========= ВОПРОСЫ ========= */
+const S = [
+ {t:'О клиенте', lead:'Пара слов о вас и аккаунте.', q:[
+  {id:'name', n:1, type:'text', label:'Ваше имя', req:true, ph:'Например, Анна', max:80, ac:'name'},
+  {id:'ig', n:2, type:'text', label:'Ссылка на Instagram', req:true, ph:'@username или instagram.com/username', max:120, ig:true, ac:'off'},
+  {id:'acc', n:3, type:'single', label:'Тип аккаунта', req:true, other:true,
+   opts:['Личный блог','Экспертный блог','Компания','Интернет-магазин','Публичная личность']},
+  {id:'sphere', n:4, type:'text', label:'Сфера деятельности', req:true, ph:'Коротко: чем вы занимаетесь', max:120,
+   hint:'Можно нажать на подсказку и при необходимости уточнить.',
+   chips:['Красота','Здоровье и спорт','Ресторан / еда','Образование','Недвижимость','Туризм','Мода / одежда','Услуги','Психология','Строительство / ремонт']}
+ ]},
+ {t:'Цели', lead:'Чего вы хотите добиться продвижением.', q:[
+  {id:'goals', n:5, type:'multi', label:'Главные цели продвижения', req:true, other:true, hint:'Можно выбрать несколько.',
+   opts:['Продажи','Привлечение клиентов','Рост подписчиков','Развитие личного бренда','Узнаваемость','Монетизация блога']},
+  {id:'geo', n:6, type:'single', label:'География продвижения', req:true,
+   opts:['Мой город','Мой регион','Вся страна','Международная аудитория'],
+   follow:{when:['Мой город','Мой регион'], ph:'Какой город / регион? (необязательно)'}},
+  {id:'result', n:7, type:'textarea', label:'Желаемый результат через 3–6 месяцев', ph:'Например: 30 заявок в месяц из Instagram', max:500}
+ ]},
+ {t:'Целевая аудитория', lead:'Кому вы хотите продавать или о ком рассказывать.', q:[
+  {id:'gender', n:8, type:'single', label:'Пол аудитории', req:true, opts:['Мужчины','Женщины','Оба пола']},
+  {id:'age', n:9, type:'multi', label:'Возраст аудитории', req:true, hint:'Можно выбрать несколько.', opts:['18–24','25–34','35–44','45–54','55+']},
+  {id:'price', n:10, type:'single', label:'Ценовой сегмент', req:true, opts:['Эконом','Средний','Выше среднего','Премиум','Разный']},
+  {id:'clients', n:11, type:'text', label:'Кто ваши потенциальные клиенты?', req:true, ph:'Например: мамы в декрете, владельцы кафе', max:200,
+   und:'Пока не определился'}
+ ]},
+ {t:'Позиционирование', lead:'Каким вас должны видеть подписчики.', q:[
+  {id:'role', n:12, type:'multi', label:'Как вас должна воспринимать аудитория?', req:true, other:true, trust:true, hint:'Можно выбрать несколько.',
+   opts:['Эксперт','Предприниматель','Наставник','Блогер','Профессионал своего дела','Публичная личность']},
+  {id:'tone', n:13, type:'single', label:'Стиль общения', req:true, trust:true,
+   opts:['Серьёзный','Дружелюбный','Экспертный','С юмором','Провокационный','Комбинированный']}
+ ]},
+ {t:'Контент', lead:'Что и как вы готовы публиковать.', q:[
+  {id:'formats', n:14, type:'multi', label:'Какие форматы вам подходят?', req:true, trust:true, hint:'Можно выбрать несколько.',
+   opts:['Reels','Фотографии','Карусели','Stories','Интервью','Прямые эфиры']},
+  {id:'topics', n:15, type:'multi', label:'Какие темы вам интересны?', req:true, other:true, trust:true, hint:'Можно выбрать несколько.',
+   opts:['Экспертный контент','Обучение','Обзоры','Личная жизнь','Рабочие процессы','Юмор','Истории клиентов','Продажи']},
+  {id:'film', n:16, type:'single', label:'Готовы ли вы сниматься?', req:true,
+   opts:['Да','Только без разговоров на камеру','Только закадровый голос','Нет']},
+  {id:'freq', n:17, type:'single', label:'Готовность к съёмкам', req:true, cond:d=>d.film!=='Нет',
+   opts:['1 раз в неделю','2–3 раза в неделю','Каждый день','По необходимости']},
+  {id:'banned', n:18, type:'textarea', label:'Запрещённые темы', ph:'Что точно не публикуем', max:500}
+ ]},
+ {t:'Визуальный стиль', lead:'Как должен выглядеть профиль.', q:[
+  {id:'design', n:19, type:'single', label:'Предпочитаемый дизайн', req:true,
+   opts:['Минималистичный','Премиальный','Яркий','Деловой','Кинематографический','Естественный',TRUST]},
+  {id:'refs', n:20, type:'textarea', label:'Любимые аккаунты', ph:'Ссылки или @имена через запятую', max:600},
+  {id:'assets', n:21, type:'multi', label:'Есть ли готовые материалы?', req:true, excl:['Ничего нет'], hint:'Можно выбрать несколько.',
+   opts:['Логотип','Фирменные цвета','Фотографии','Видеоматериалы','Ничего нет']}
+ ]},
+ {t:'Продвижение', lead:'Последний раздел.', q:[
+  {id:'budget', n:22, type:'single', label:'Бюджет на платную рекламу', req:true,
+   opts:['Пока без рекламы','До 100 € в месяц','100–300 €','300–500 €','500–1000 €','Более 1000 €']},
+  {id:'wishes', n:23, type:'textarea', label:'Дополнительные пожелания', ph:'Всё, что важно знать', max:1000}
+ ]}
+];
+const REVIEW = S.length + 1, DONE = S.length + 2;
+const ALLQ = S.flatMap(s=>s.q);
+ALLQ.forEach(q=>{
+  if(q.type==='single'||q.type==='multi'){
+    q.all=[...q.opts]; if(q.other) q.all.push(OTHER); if(q.trust) q.all.push(TRUST);
+    q.ex=[...(q.excl||[]), ...(q.trust&&q.type==='multi'?[TRUST]:[])];
+  }
+});
+
+/* ========= СОСТОЯНИЕ ========= */
+let d = {}, step = 0, started = 0, ret = false, sending = false, restored = false;
+const $ = s=>document.querySelector(s), app = $('#app'), nextB = $('#next'), backB = $('#back');
+const esc = s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const store = {
+  get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},
+  set(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}},
+  del(k){try{localStorage.removeItem(k)}catch(e){}}
+};
+let saveT;
+function save(){
+  clearTimeout(saveT);
+  saveT = setTimeout(()=>{
+    if(step>=DONE) return;
+    if(store.set(KEY,{d,step,started})) flash('Черновик сохранён');
+  },300);
+}
+function flash(t){const el=$('#saved');el.textContent=t;el.style.opacity=1;clearTimeout(flash.t);flash.t=setTimeout(()=>el.style.opacity=0,1800)}
+
+/* ========= ВАЛИДАЦИЯ ========= */
+const IG_RE = /^(?:https?:\/\/)?(?:www\.)?(?:instagram\.com|instagr\.am)\/([A-Za-z0-9._]{1,30})\/?(?:[?#].*)?$|^@?([A-Za-z0-9._]{1,30})$/;
+function igNorm(v){const m=String(v||'').trim().match(IG_RE);return m?'https://instagram.com/'+(m[1]||m[2]):null}
+const visible = q=>!q.cond || q.cond(d);
+function check(q){
+  if(!visible(q)) return '';
+  const v = d[q.id];
+  if(q.type==='text'||q.type==='textarea'){
+    if(q.und && d[q.id+'_u']) return '';
+    const s = (v||'').trim();
+    if(q.req && !s) return 'Заполните, пожалуйста, это поле.';
+    if(q.ig && s && !igNorm(s)) return 'Укажите @имя или ссылку вида instagram.com/имя.';
+    return '';
+  }
+  const arr = q.type==='multi' ? (v||[]) : (v?[v]:[]);
+  if(q.req && !arr.length) return q.type==='multi' ? 'Выберите хотя бы один вариант.' : 'Выберите один вариант.';
+  if(arr.includes(OTHER) && !(d[q.id+'_other']||'').trim()) return 'Уточните вариант «Другое».';
+  return '';
+}
+
+/* ========= РЕНДЕР ========= */
+function qHTML(q){
+  let body = '';
+  if(q.type==='text'){
+    body = `<input class="in" type="text" id="f-${q.id}" data-k="${q.id}" maxlength="${q.max}" placeholder="${esc(q.ph||'')}" autocomplete="${q.ac||'on'}" aria-describedby="e-${q.id}"${q.ig?' inputmode="url" autocapitalize="off" spellcheck="false"':''}>`;
+    if(q.chips) body += `<div class="chips">${q.chips.map(c=>`<button type="button" class="chip" data-fill="${q.id}" data-v="${esc(c)}">${esc(c)}</button>`).join('')}</div>`;
+    if(q.und) body += `<label class="tog" id="t-${q.id}"><input type="checkbox" data-k="${q.id}_u">${esc(q.und)}</label>`;
+  } else if(q.type==='textarea'){
+    body = `<textarea class="in" id="f-${q.id}" data-k="${q.id}" maxlength="${q.max}" placeholder="${esc(q.ph||'')}"></textarea>`;
+  } else {
+    const ty = q.type==='single' ? 'radio' : 'checkbox';
+    body = `<div class="opts" role="${ty==='radio'?'radiogroup':'group'}">${q.all.map(o=>
+      `<label class="opt${o===TRUST?' trust':''}"><input type="${ty}" name="${q.id}" value="${esc(o)}" data-k="${q.id}"><span class="box" aria-hidden="true"></span><span class="tx">${esc(o)}</span></label>`).join('')}</div>`;
+    if(q.other) body += `<input class="in sub" type="text" data-k="${q.id}_other" id="o-${q.id}" maxlength="120" placeholder="Уточните, что именно" hidden>`;
+    if(q.follow) body += `<input class="in sub" type="text" data-k="${q.id}_f" id="w-${q.id}" maxlength="120" placeholder="${esc(q.follow.ph)}" hidden>`;
+  }
+  return `<fieldset class="q" id="q-${q.id}"${visible(q)?'':' hidden'}>
+    <legend><span class="n">${q.n}</span><span>${esc(q.label)}</span>${q.req?'':'<em>необязательно</em>'}</legend>
+    ${q.hint?`<p class="hint">${esc(q.hint)}</p>`:''}${body}<p class="err" id="e-${q.id}" role="alert"></p></fieldset>`;
+}
+
+function fill(){ // перенести состояние в поля
+  app.querySelectorAll('[data-k]').forEach(el=>{
+    const k = el.dataset.k, v = d[k];
+    if(el.type==='radio') el.checked = v===el.value;
+    else if(el.type==='checkbox' && el.name) el.checked = Array.isArray(v) && v.includes(el.value);
+    else if(el.type==='checkbox') el.checked = !!v;
+    else el.value = v||'';
+  });
+  sync();
+}
+function sync(){ // классы, зависимые поля, условия
+  app.querySelectorAll('.opt').forEach(l=>l.classList.toggle('on', l.querySelector('input').checked));
+  app.querySelectorAll('.tog').forEach(l=>l.classList.toggle('on', l.querySelector('input').checked));
+  ALLQ.forEach(q=>{
+    const fs = document.getElementById('q-'+q.id); if(!fs) return;
+    fs.hidden = !visible(q);
+    const v = d[q.id], arr = Array.isArray(v)?v:(v?[v]:[]);
+    const o = document.getElementById('o-'+q.id); if(o) o.hidden = !arr.includes(OTHER);
+    const w = document.getElementById('w-'+q.id); if(w) w.hidden = !q.follow.when.includes(v);
+    if(q.und){const f=document.getElementById('f-'+q.id); if(f) f.disabled=!!d[q.id+'_u'];}
+  });
+}
+
+function cover(){
+  const tiles = [0,1,2,3,4,5,6,7,8].map(i=>{
+    const x = 34+(i%3)*78, y = 118+Math.floor(i/3)*78, a = [.95,.35,.6,.5,.85,.25,.3,.7,.45][i];
+    return `<rect x="${x}" y="${y}" width="70" height="70" rx="10" fill="var(--acc)" opacity="${a}"/>`;
+  }).join('');
+  return `<section class="fade">
+   <div class="cover">
+    <div>
+     <p class="kicker">Анкета для старта работы</p>
+     <h1>Бриф на продвижение в Instagram</h1>
+     <p class="lead">Ответы помогут определить аудиторию, позиционирование, оформление профиля и контент-план. Почти везде достаточно нажать на подходящий вариант.</p>
+    </div>
+    <svg viewBox="0 0 320 380" role="img" aria-label="Схематичный профиль Instagram">
+     <rect x="14" y="10" width="292" height="360" rx="34" fill="var(--card)" stroke="var(--line)" stroke-width="2"/>
+     <circle cx="70" cy="66" r="28" fill="none" stroke="var(--acc)" stroke-width="4"/>
+     <circle cx="70" cy="66" r="20" fill="var(--soft)"/>
+     <rect x="116" y="50" width="120" height="12" rx="6" fill="var(--ink)" opacity=".85"/>
+     <rect x="116" y="72" width="160" height="9" rx="4.5" fill="var(--mut)" opacity=".5"/>
+     ${tiles}
+    </svg>
+   </div>
+   <ul class="facts">
+    <li><b>~5</b><span>минут на заполнение: 23 вопроса в 7 коротких разделах</span></li>
+    <li><b>4</b><span>обязательных текстовых поля — имя, Instagram, сфера и клиенты; остальное — выбор вариантов</span></li>
+    <li><b>↺</b><span>Черновик сохраняется на этом устройстве автоматически, к любому шагу можно вернуться</span></li>
+   </ul>
+   ${restored?`<div class="note"><span>Черновик восстановлен — можно продолжить с того же места.</span><button class="link" type="button" id="reset">Начать заново</button></div>`:''}
+  </section>`;
+}
+
+function fmt(q){
+  if(!visible(q)) return 'не требуется';
+  const v = d[q.id];
+  if(q.type==='text'||q.type==='textarea'){
+    if(q.und && d[q.id+'_u']) return q.und;
+    if(q.ig) return igNorm(v) || (v||'—');
+    return (v||'').trim() || '—';
+  }
+  const arr = (Array.isArray(v)?v:(v?[v]:[])).map(x=>x===OTHER?`Другое: ${(d[q.id+'_other']||'').trim()}`:x);
+  let s = arr.join(', ') || '—';
+  if(q.follow && q.follow.when.includes(v) && (d[q.id+'_f']||'').trim()) s += ` (${d[q.id+'_f'].trim()})`;
+  return s;
+}
+
+function review(){
+  return `<section class="fade">
+   <p class="kicker">Последний шаг</p><h2>Проверьте ответы</h2>
+   <p class="lead">Если что-то нужно поправить — нажмите «Изменить» у раздела.</p>
+   <div class="sum">${S.map((s,i)=>`<h3><span>${i+1}. ${esc(s.t)}</span><button class="link" type="button" data-go="${i+1}">Изменить</button></h3>
+     <dl>${s.q.map(q=>`<dt>${q.n}. ${esc(q.label)}</dt><dd>${esc(fmt(q))}</dd>`).join('')}</dl>`).join('')}</div>
+   <label class="consent" id="cbox"><input type="checkbox" id="consent" data-k="consent">
+    <span>Я согласен(на) на обработку моих персональных данных (имя, ссылка на Instagram и ответы анкеты) для подготовки предложения и стратегии продвижения.</span></label>
+   <p class="err" id="e-consent" role="alert"></p>
+   <details class="pp"><summary>Как используются данные</summary>
+    <p>Ответы получает ${esc(CFG.OWNER)} по электронной почте ${esc(CFG.CONTACT_EMAIL)} и использует только для работы над вашим запросом. Для доставки письма используется сервис ${CFG.FORMSPREE_ID?'Formspree (formspree.io)':'FormSubmit (formsubmit.co)'}. Данные не продаются и не передаются третьим лицам для других целей. Вы можете запросить доступ к ним, исправление или удаление, написав на ${esc(CFG.CONTACT_EMAIL)}. Черновик хранится только в вашем браузере и удаляется после отправки.</p>
+   </details>
+   <div class="hp" aria-hidden="true"><label>Не заполняйте это поле<input type="text" id="hp" name="_gotcha" tabindex="-1" autocomplete="off"></label></div>
+   <div class="senderr" id="senderr" role="alert"></div>
+  </section>`;
+}
+
+function success(){
+  return `<section class="done fade">
+   <div class="mark"><svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="var(--acc)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+   <h2>Спасибо, бриф отправлен!</h2>
+   <p class="lead" style="margin-inline:auto">Ответы получены. Мы изучим их и свяжемся с вами в ближайшее время.</p>
+  </section>`;
+}
+
+function render(){
+  let html;
+  if(step===0) html = cover();
+  else if(step<=S.length){
+    const s = S[step-1];
+    html = `<section class="fade"><p class="kicker">Раздел ${step} из ${S.length}</p><h2>${esc(s.t)}</h2><p class="lead">${esc(s.lead)}</p>${s.q.map(qHTML).join('')}</section>`;
+  } else if(step===REVIEW) html = review();
+  else html = success();
+  app.innerHTML = html;
+  fill();
+  if(step===REVIEW){ const c=$('#consent'); c.checked=!!d.consent; }
+  $('#bar').style.width = (step===0?0:Math.min(100,step/REVIEW*100))+'%';
+  backB.hidden = step===0 || step===DONE;
+  nextB.hidden = step===DONE;
+  nextB.textContent = step===0 ? (restored?'Продолжить':'Начать') : step===REVIEW ? 'Отправить бриф' : (ret?'К проверке':'Далее');
+  nextB.disabled = false;
+}
+function go(i){
+  step = i; render();
+  window.scrollTo(0,0);
+  const h = app.querySelector('h1,h2'); if(h){h.tabIndex=-1;h.focus({preventScroll:true});}
+  save();
+}
+
+/* ========= СОБЫТИЯ ========= */
+function touch(){ if(!started) started = Date.now(); }
+app.addEventListener('input', e=>{
+  const el = e.target, k = el.dataset && el.dataset.k; if(!k) return;
+  touch();
+  if(el.type==='radio'){ d[k] = el.value; }
+  else if(el.type==='checkbox' && el.name){
+    const q = ALLQ.find(x=>x.id===k);
+    let arr = Array.isArray(d[k]) ? d[k].filter(x=>x!==el.value) : [];
+    if(el.checked){
+      if(q.ex.includes(el.value)) arr = [];
+      else arr = arr.filter(x=>!q.ex.includes(x));
+      arr.push(el.value);
+    }
+    d[k] = q.all.filter(o=>arr.includes(o));
+    app.querySelectorAll(`input[name="${k}"]`).forEach(i=>i.checked=d[k].includes(i.value));
+  }
+  else if(el.type==='checkbox'){ d[k] = el.checked; }
+  else { d[k] = el.value; }
+  const base = k.replace(/_(other|f|u)$/,'');
+  const fs = document.getElementById('q-'+base); if(fs){fs.classList.remove('bad'); const er=document.getElementById('e-'+base); if(er) er.textContent='';}
+  if(k==='consent'){ $('#cbox').classList.remove('bad'); $('#e-consent').textContent=''; }
+  sync(); save();
+  if(el.type==='radio' || (el.type==='checkbox' && el.name)){
+    const o = document.getElementById('o-'+k);
+    if(o && !o.hidden && el.value===OTHER && el.checked!==false) o.focus();
+  }
+});
+app.addEventListener('change', e=>{ if(e.target.type==='radio'||e.target.type==='checkbox') e.target.dispatchEvent(new Event('input',{bubbles:true})); });
+app.addEventListener('click', e=>{
+  const chip = e.target.closest('.chip');
+  if(chip){ const f = document.getElementById('f-'+chip.dataset.fill); f.value = chip.dataset.v; f.dispatchEvent(new Event('input',{bubbles:true})); f.focus(); return; }
+  const g = e.target.closest('[data-go]');
+  if(g){ ret = true; go(+g.dataset.go); return; }
+  if(e.target.id==='reset'){ store.del(KEY); d={}; started=0; restored=false; ret=false; go(0); }
+});
+app.addEventListener('keydown', e=>{ if(e.key==='Enter' && e.target.matches('input.in')){ e.preventDefault(); nextB.click(); } });
+
+nextB.addEventListener('click', ()=>{
+  if(step===0){ touch(); go(restored && d._last ? d._last : 1); return; }
+  if(step<=S.length){
+    let first = null;
+    S[step-1].q.forEach(q=>{
+      const m = check(q), fs = document.getElementById('q-'+q.id);
+      fs.classList.toggle('bad', !!m); document.getElementById('e-'+q.id).textContent = m;
+      if(m && !first) first = fs;
+    });
+    if(first){ first.scrollIntoView({behavior:'smooth',block:'center'}); const f=first.querySelector('input:not([hidden]):not([disabled]),textarea'); if(f) setTimeout(()=>f.focus({preventScroll:true}),350); return; }
+    d._last = step+1;
+    if(ret || step===S.length){ ret=false; go(REVIEW); } else go(step+1);
+    return;
+  }
+  if(step===REVIEW) send();
+});
+backB.addEventListener('click', ()=>{ if(step===REVIEW && ret) ret=false; go(step===REVIEW ? S.length : step-1); });
+
+/* ========= ОТПРАВКА ========= */
+function payload(){
+  const p = {};
+  S.forEach((s,i)=>s.q.forEach(q=>{ p[`${i+1}. ${s.t} — ${q.n}. ${q.label}`] = fmt(q); }));
+  p['Согласие на обработку персональных данных'] = 'Да — ' + new Date().toLocaleString('ru-RU');
+  p['Страница'] = location.href.split('#')[0];
+  return p;
+}
+function plain(){ return Object.entries(payload()).map(([k,v])=>`${k}: ${v}`).join('\n'); }
+function sendErr(html){ const b=$('#senderr'); if(b) b.innerHTML=html; }
+
+async function send(){
+  if(sending) return;
+  const c = $('#consent');
+  if(!c.checked){ $('#cbox').classList.add('bad'); $('#e-consent').textContent='Чтобы отправить анкету, подтвердите согласие.'; $('#cbox').scrollIntoView({behavior:'smooth',block:'center'}); return; }
+  // проверка всех разделов перед отправкой
+  for(let i=0;i<S.length;i++){ if(S[i].q.some(q=>check(q))){ ret=true; go(i+1); setTimeout(()=>nextB.click(),50); return; } }
+  if($('#hp').value){ finish(); return; }                       // бот заполнил скрытое поле
+  if(!started || (Date.now()-started)/1000 < CFG.MIN_SECONDS){
+    sendErr('Анкета заполнена подозрительно быстро. Проверьте ответы и нажмите «Отправить бриф» ещё раз через несколько секунд.');
+    started = started || Date.now(); return;
+  }
+  const last = store.get(SENT);
+  if(last && (Date.now()-last)/1000 < CFG.COOLDOWN_SECONDS){ sendErr('Бриф уже был отправлен только что. Если нужно отправить ещё раз — подождите пару минут.'); return; }
+
+  const name = (d.name||'').trim().slice(0,80);
+  const subject = `Новый SMM-бриф | ${name}`;
+  const body = Object.assign({}, payload());
+  let url;
+  if(CFG.FORMSPREE_ID){
+    url = 'https://formspree.io/f/' + encodeURIComponent(CFG.FORMSPREE_ID);
+    body._subject = subject;
+  } else {
+    url = 'https://formsubmit.co/ajax/' + encodeURIComponent(CFG.FALLBACK_EMAIL);
+    Object.assign(body, {_subject:subject, _template:'table', _captcha:'false'});
+  }
+  sending = true; nextB.disabled = true; nextB.textContent = 'Отправляем…'; sendErr('');
+  try{
+    const r = await fetch(url, {method:'POST', headers:{'Content-Type':'application/json','Accept':'application/json'}, body:JSON.stringify(body)});
+    const j = await r.json().catch(()=>({}));
+    if(!r.ok || j.success===false || j.success==='false'){
+      throw new Error((j.errors && j.errors.map(x=>x.message).join('; ')) || j.message || ('HTTP '+r.status));
+    }
+    store.set(SENT, Date.now());
+    finish();
+  }catch(err){
+    sendErr(`<b>Не удалось отправить анкету.</b> Проверьте интернет и попробуйте ещё раз. Если не получится — скопируйте ответы и отправьте их на <b>${esc(CFG.CONTACT_EMAIL)}</b>.
+      <br><button class="link" type="button" id="copy">Скопировать ответы</button><br><small>Техническая причина: ${esc(err.message||err)}</small>`);
+    const cp = $('#copy');
+    if(cp) cp.addEventListener('click', async ()=>{
+      try{ await navigator.clipboard.writeText(plain()); cp.textContent='Скопировано'; }
+      catch(e){ const t=document.createElement('textarea'); t.className='in'; t.value=plain(); t.readOnly=true; cp.replaceWith(t); t.select(); }
+    });
+    nextB.disabled = false; nextB.textContent = 'Отправить бриф';
+  }finally{ sending = false; }
+}
+function finish(){ store.del(KEY); d={}; started=0; step=DONE; render(); window.scrollTo(0,0); }
+
+function saveNow(){ clearTimeout(saveT); if(step<DONE && (started||Object.keys(d).length)) store.set(KEY,{d,step,started}); }
+addEventListener('pagehide', saveNow);
+document.addEventListener('visibilitychange', ()=>{ if(document.visibilityState==='hidden') saveNow(); });
+
+/* ========= СТАРТ ========= */
+const draft = store.get(KEY);
+if(draft && draft.d && Object.keys(draft.d).length){
+  d = draft.d; started = draft.started||0; restored = true;
+  if(!d._last && draft.step>0 && draft.step<=REVIEW) d._last = draft.step;
+}
+render();
+}
+</script>
+</body>
+</html>
