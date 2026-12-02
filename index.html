@@ -121,7 +121,7 @@ details.pp summary{cursor:pointer;font-weight:600;color:var(--ink);padding:6px 0
 const CFG = {
   // ID формы Formspree: из адреса https://formspree.io/f/XXXXXXXX возьмите XXXXXXXX.
   // Пусто → отправка через FormSubmit на FALLBACK_EMAIL (нужна разовая активация, см. README).
-  FORMSPREE_ID: '',
+  FORMSPREE_ID: 'xnpdeyzk',
   FALLBACK_EMAIL: 'mobilmaga@gmail.com',
   CONTACT_EMAIL: 'mobilmaga@gmail.com', // показывается в политике и при ошибке
   OWNER: 'SMM-специалист',             // кто обрабатывает данные (впишите имя/компанию)
@@ -466,7 +466,11 @@ async function send(){
   }
   sending = true; nextB.disabled = true; nextB.textContent = 'Отправляем…'; sendErr('');
   try{
-    const r = await fetch(url, {method:'POST', headers:{'Content-Type':'application/json','Accept':'application/json'}, body:JSON.stringify(body)});
+    const ctl = new AbortController(), tmr = setTimeout(()=>ctl.abort(), 30000);
+    let r;
+    try{ r = await fetch(url, {method:'POST', signal:ctl.signal, headers:{'Content-Type':'application/json','Accept':'application/json'}, body:JSON.stringify(body)}); }
+    catch(e){ throw new Error(e.name==='AbortError' ? 'сервис отправки не ответил за 30 секунд' : (e.message||String(e))); }
+    finally{ clearTimeout(tmr); }
     const j = await r.json().catch(()=>({}));
     if(!r.ok || j.success===false || j.success==='false'){
       throw new Error((j.errors && j.errors.map(x=>x.message).join('; ')) || j.message || ('HTTP '+r.status));
